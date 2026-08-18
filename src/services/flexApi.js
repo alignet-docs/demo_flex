@@ -2,6 +2,7 @@ const flexMethodCodes = {
   Tarjeta: 'CARD',
   Yape: 'YAPE',
   QR: 'QR',
+  GMoney: 'QR_GMONEY',
   'Pago Efectivo': 'PAGOEFECTIVO',
   Cuotealo: 'CUOTEALO',
   'Transferencia Bancaria': 'BANK_TRANSFER',

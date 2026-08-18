@@ -359,6 +359,7 @@ const methods = [
   { id: 'Tarjeta', title: 'Tarjeta', description: 'Credito y debito', icon: 'card' },
   { id: 'Yape', title: 'Yape', description: 'Pago movil', image: yapeIcon },
   { id: 'QR', title: 'QR', description: 'Escaneo rapido', image: qrIcon },
+  { id: 'GMoney', title: 'GMoney', description: 'Pago con QR', image: qrIcon },
   { id: 'Pago Efectivo', title: 'Pago Efectivo', description: 'Cupon o codigo CIP', image: pagoEfectivoIcon },
   { id: 'Cuotealo', title: 'Cuotealo', description: 'Pago en cuotas', image: cuotealoIcon },
   { id: 'Transferencia Bancaria', title: 'Transferencia bancaria', description: 'Validacion diferida', image: bankTransferIcon },
@@ -453,8 +454,8 @@ function App() {
   const activeDisplayMode = content.displayModes.find((item) => item.id === displayMode)
   const activeLayout = content.layouts.find((item) => item.id === layout)
   const enabledMethodDetails = methods.filter((method) => enabledMethods.includes(method.id))
-  const walletMethods = enabledMethodDetails.filter((method) => ['Yape', 'QR'].includes(method.id))
-  const bankMethods = enabledMethodDetails.filter((method) => !['Yape', 'QR'].includes(method.id))
+  const walletMethods = enabledMethodDetails.filter((method) => ['Yape', 'QR', 'GMoney'].includes(method.id))
+  const bankMethods = enabledMethodDetails.filter((method) => !['Yape', 'QR', 'GMoney'].includes(method.id))
   const canStartFlexPayment = Boolean(flexSession?.nonce) && !isFlexPreparing && !isFlexStarting
   const isPaymentButtonLoading = !flexSession?.nonce && !flexPreparationError
 
