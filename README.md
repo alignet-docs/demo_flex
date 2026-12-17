@@ -11,32 +11,37 @@ Demo de checkout Pay-me/Flex con frontend React/Vite y una función serverless s
 3. En **Project Settings → Environment Variables**, agrega las variables indicadas abajo para `Production` y, si lo necesitas, `Preview`.
 4. Pulsa **Deploy**. Si agregas o cambias variables después, ejecuta **Redeploy** para aplicarlas.
 
-La aplicación y la API quedarán en el mismo dominio de Vercel, así que `VITE_FLEX_API_BASE_URL` debe permanecer vacío.
+La aplicación y la API se publican juntas en un único proyecto y dominio de Vercel. El frontend llama a `/api/flex/session` en el mismo origen, sin una URL base adicional.
 
 ## Variables de Vercel
 
 | Variable | Obligatoria | Descripción |
 | --- | --- | --- |
-| `FLEX_AUTH_BASE_URL` | Sí | URL de autenticación de Flex |
-| `FLEX_API_AUDIENCE` | Sí | Audience de la API |
-| `FLEX_ASSET_BASE_URL` | Sí | URL base del JS y CSS de Flex |
-| `FLEX_CLIENT_ID` | Sí | Client ID de Flex |
-| `FLEX_CLIENT_SECRET` | Sí | Client secret de Flex |
-| `FLEX_MERCHANT_CODE` | Sí | Código de comercio |
-| `FLEX_TOKEN_SCOPE` | No | Scope del token; tiene valor predeterminado |
-| `FLEX_NONCE_SCOPE` | No | Scope del nonce; tiene valor predeterminado |
-| `APP_ORIGIN` | Sólo con Pages | Orígenes permitidos separados por coma |
+| `URL_JS` | Sí | URL completa del JavaScript de Flex |
+| `URL_CSS` | Sí | URL completa de la hoja de estilos de Flex |
+| `PAYME_AUTH_BASE_URL` | Sí | URL base de autenticación de Pay-me |
+| `PAYME_API_AUDIENCE` | Sí | Audience de la API de Pay-me |
+| `PAYME_CLIENT_ID` | Sí | Client ID de Pay-me |
+| `PAYME_CLIENT_SECRET` | Sí | Client secret de Pay-me |
+| `PAYME_MERCHANT_CODE` | Sí | Código de comercio de Pay-me |
 
-No uses el prefijo `VITE_` para las credenciales Flex: Vite publicaría sus valores.
+Estas son las únicas variables que consume la conexión con la pasarela. No uses el prefijo `VITE_` para las credenciales Pay-me: Vite publicaría sus valores.
 
-## Mantener el frontend en GitHub Pages
+### Paleta visual
 
-También puedes desplegar solamente la función en Vercel y mantener la interfaz actual en Pages:
+La paleta se configura durante el build mediante estas variables públicas. Agrégalas en Vercel para `Production`, `Preview` y `Development` según corresponda:
 
-1. Configura en Vercel `APP_ORIGIN=https://alignet-docs.github.io`.
-2. En GitHub abre **Settings → Secrets and variables → Actions → Variables**.
-3. Crea `FLEX_API_BASE_URL` con el dominio de Vercel, por ejemplo `https://demo-flex.vercel.app`, sin `/api/flex/session` al final.
-4. Ejecuta el workflow **Deploy GitHub Pages**.
+| Variable | Valor predeterminado |
+| --- | --- |
+| `VITE_COLOR_PRIMARY` | `#EF784C` |
+| `VITE_COLOR_SECONDARY` | `#BF501C` |
+| `VITE_COLOR_BACKGROUND` | `#111617` |
+| `VITE_COLOR_SURFACE` | `#242526` |
+| `VITE_COLOR_TEXT_PRIMARY` | `#F5F3EE` |
+| `VITE_COLOR_TEXT_SECONDARY` | `#C5C5C3` |
+| `VITE_COLOR_MUTED` | `#929594` |
+
+Estas variables no son secretas y se incorporan al frontend. Después de cambiar una de ellas en Vercel, ejecuta un redeploy para generar el sitio con la nueva paleta.
 
 ## Desarrollo
 

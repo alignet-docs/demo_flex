@@ -26,12 +26,13 @@ async function parseJsonResponse(response) {
 
 let flexAssetsPromise
 
-function loadFlexAssets(assetBaseUrl) {
+function loadFlexAssets({ scriptUrl, styleUrl }) {
   if (window.FlexPaymentForms) return Promise.resolve()
   if (flexAssetsPromise) return flexAssetsPromise
 
-  const baseUrl = String(assetBaseUrl || '').replace(/\/$/, '')
-  if (!baseUrl) return Promise.reject(new Error('Flex no tiene una URL de assets configurada.'))
+  if (!scriptUrl || !styleUrl) {
+    return Promise.reject(new Error('Flex no tiene configuradas las URLs de JavaScript y CSS.'))
+  }
 
   flexAssetsPromise = new Promise((resolve, reject) => {
     const stylesheetId = 'flex-payment-forms-styles'
@@ -39,7 +40,7 @@ function loadFlexAssets(assetBaseUrl) {
       const stylesheet = document.createElement('link')
       stylesheet.id = stylesheetId
       stylesheet.rel = 'stylesheet'
-      stylesheet.href = `${baseUrl}/main-flex-payment-forms.css`
+      stylesheet.href = styleUrl
       document.head.appendChild(stylesheet)
     }
 
@@ -51,7 +52,7 @@ function loadFlexAssets(assetBaseUrl) {
     }
 
     const script = document.createElement('script')
-    script.src = `${baseUrl}/flex-payment-forms.min.js`
+    script.src = scriptUrl
     script.dataset.flexPaymentForms = 'true'
     script.onload = resolve
     script.onerror = () => reject(new Error('No se pudo cargar Flex.'))
@@ -109,8 +110,7 @@ export function getFlexMethodCodes({ layout, enabledMethods, selectedMethod }) {
 }
 
 export async function createFlexSession() {
-  const apiBaseUrl = String(import.meta.env.VITE_FLEX_API_BASE_URL || '').replace(/\/$/, '')
-  const response = await fetch(`${apiBaseUrl}/api/flex/session`, {
+  const response = await fetch('/api/flex/session', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
   })
@@ -121,7 +121,7 @@ export async function createFlexSession() {
     throw new Error(data.error || 'No se pudo preparar la sesion Flex')
   }
 
-  await loadFlexAssets(data.assetBaseUrl)
+  await loadFlexAssets({ scriptUrl: data.scriptUrl, styleUrl: data.styleUrl })
 
   return { nonce: data.nonce, merchantCode: data.merchantCode }
 }

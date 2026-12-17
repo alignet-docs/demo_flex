@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import logoPayme from './assets/Logo-payme.webp'
+import alignetLogo from './assets/alignet-original.png'
 import checkoutImage from './assets/Checkout-Image.png'
 import cartDemoImage from './assets/cart-demo.png'
 import paymeClearIcon from './assets/IconoClaroPayMe.png'
@@ -84,7 +84,7 @@ const visualIcons = {
   popup: (
     <>
       <rect x="3" y="3" width="13" height="13" rx="2.5" stroke="currentColor" opacity=".45" />
-      <rect x="8" y="8" width="13" height="13" rx="2.5" fill="#eef4ff" stroke="currentColor" />
+      <rect x="8" y="8" width="13" height="13" rx="2.5" fill="var(--surface-accent)" stroke="currentColor" />
       <path d="M8 12h13" stroke="currentColor" />
       <circle cx="18.3" cy="10" r=".7" fill="currentColor" />
       <path d="M11.5 15.5h6M11.5 18h4" stroke="currentColor" strokeLinecap="round" />
@@ -914,7 +914,7 @@ function App() {
   }
 
   const renderMethodBadge = (method) => (
-    <span className="preview-method-icon">
+    <span className={`preview-method-icon ${method.id === 'GMoney' ? 'is-transparent' : ''}`}>
       {method.image ? (
         <img src={method.image} alt="" />
       ) : (
@@ -1178,7 +1178,7 @@ function App() {
                 key={method.id}
                 onClick={() => toggleMethod(method.id)}
               >
-                <span className="method-card-icon">
+                <span className={`method-card-icon ${method.id === 'GMoney' ? 'is-transparent' : ''}`}>
                   {method.image ? (
                     <img src={method.image} alt="" />
                   ) : (
@@ -1490,8 +1490,8 @@ function App() {
   return (
     <main className="page">
       <header className="topbar" aria-label={content.headerLabel}>
-        <button className="brand" type="button" aria-label="PayMe inicio" onClick={() => setScreen('home')}>
-          <img className="brand-logo" src={logoPayme} alt="PayMe" />
+        <button className="brand" type="button" aria-label="Alignet.Docs inicio" onClick={() => setScreen('home')}>
+          <img className="brand-logo" src={alignetLogo} alt="Alignet.Docs" />
         </button>
 
         <div className="language-picker">

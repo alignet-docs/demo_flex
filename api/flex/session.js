@@ -1,12 +1,13 @@
 import process from 'node:process'
 
 const requiredVariables = [
-  'FLEX_AUTH_BASE_URL',
-  'FLEX_API_AUDIENCE',
-  'FLEX_ASSET_BASE_URL',
-  'FLEX_CLIENT_ID',
-  'FLEX_CLIENT_SECRET',
-  'FLEX_MERCHANT_CODE',
+  'URL_JS',
+  'URL_CSS',
+  'PAYME_AUTH_BASE_URL',
+  'PAYME_API_AUDIENCE',
+  'PAYME_CLIENT_ID',
+  'PAYME_CLIENT_SECRET',
+  'PAYME_MERCHANT_CODE',
 ]
 
 function getCorsHeaders(request) {
@@ -50,14 +51,13 @@ function getConfig() {
   if (missing.length) throw new Error(`Missing environment variables: ${missing.join(', ')}`)
 
   return {
-    authBaseUrl: process.env.FLEX_AUTH_BASE_URL.replace(/\/$/, ''),
-    apiAudience: process.env.FLEX_API_AUDIENCE,
-    assetBaseUrl: process.env.FLEX_ASSET_BASE_URL.replace(/\/$/, ''),
-    clientId: process.env.FLEX_CLIENT_ID,
-    clientSecret: process.env.FLEX_CLIENT_SECRET,
-    merchantCode: process.env.FLEX_MERCHANT_CODE,
-    tokenScope: process.env.FLEX_TOKEN_SCOPE || 'create:token post:charges offline_access',
-    nonceScope: process.env.FLEX_NONCE_SCOPE || 'create:token post:charges',
+    scriptUrl: process.env.URL_JS,
+    styleUrl: process.env.URL_CSS,
+    authBaseUrl: process.env.PAYME_AUTH_BASE_URL.replace(/\/$/, ''),
+    apiAudience: process.env.PAYME_API_AUDIENCE,
+    clientId: process.env.PAYME_CLIENT_ID,
+    clientSecret: process.env.PAYME_CLIENT_SECRET,
+    merchantCode: process.env.PAYME_MERCHANT_CODE,
   }
 }
 
@@ -77,7 +77,7 @@ export async function POST(request) {
         audience: config.apiAudience,
         client_id: config.clientId,
         client_secret: config.clientSecret,
-        scope: config.tokenScope,
+        scope: 'create:token post:charges offline_access',
       }),
     })
     const tokenData = await readJson(tokenResponse)
@@ -97,7 +97,7 @@ export async function POST(request) {
         action: 'create.nonce',
         audience: config.apiAudience,
         client_id: config.clientId,
-        scope: config.nonceScope,
+        scope: 'create:token post:charges',
       }),
     })
     const nonceData = await readJson(nonceResponse)
@@ -108,7 +108,8 @@ export async function POST(request) {
     }
 
     return json(request, {
-      assetBaseUrl: config.assetBaseUrl,
+      scriptUrl: config.scriptUrl,
+      styleUrl: config.styleUrl,
       merchantCode: config.merchantCode,
       nonce: nonceData.nonce,
     })
